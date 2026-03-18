@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ascent Public School - Report Card Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header with school details -->
+      <header class="school-header no-print">
+        <div class="school-header-left">
+          <h1>ASCENT PUBLIC SCHOOL</h1>
+          <p>Surya Enclave, MZN | UDISE No.: 09020103236</p>
+          <p>Mobile: 8218551646 | Email: ashutoshvyas84@gmail.com</p>
+          <p>(A Government Recognized Institution)</p>
+          <p>English Medium Co-Educational Academy</p>
+        </div>
+        <div class="school-header-right">
+          <img
+            src="https://i.postimg.cc/1n6Dgmx5/ascent-logo.png"
+            alt="School Logo"
+            class="school-logo"
+          />
+        </div>
+      </header>
+
+      <!-- Auth container -->
+      <main id="auth-container">
+        <div class="card card-auth">
+          <div class="tabs">
+            <button class="tab-button active" data-tab="login-tab">
+              Login
+            </button>
+            <button class="tab-button" data-tab="register-tab">
+              New Register
+            </button>
+          </div>
+
+          <div id="login-tab" class="tab-content active">
+            <form id="login-form">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="login-username" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" required />
+              </div>
+              <button type="submit" class="btn primary-btn full-width">
+                Login
+              </button>
+            </form>
+            <button id="forgot-password-btn" class="link-btn">
+              Forgot Password?
+            </button>
+          </div>
+
+          <div id="register-tab" class="tab-content">
+            <form id="register-form">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="register-username" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="register-password" required />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth (for password recovery)</label>
+                <input type="date" id="register-dob" required />
+              </div>
+              <button type="submit" class="btn primary-btn full-width">
+                Register
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Forgot password modal -->
+        <div id="forgot-modal" class="modal hidden">
+          <div class="modal-content">
+            <h2>Forgot Password</h2>
+            <form id="forgot-form">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="forgot-username" required />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="forgot-dob" required />
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="forgot-new-password" required />
+              </div>
+              <div class="modal-actions">
+                <button type="button" id="forgot-cancel" class="btn">
+                  Cancel
+                </button>
+                <button type="submit" class="btn primary-btn">
+                  Change Password
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+
+      <!-- Main app after login -->
+      <main id="main-app" class="hidden">
+        <!-- Top bar -->
+        <div class="top-bar no-print">
+          <div class="session-select-group">
+            <label>Session</label>
+            <select id="session-select"></select>
+          </div>
+          <div class="top-bar-right">
+            <span id="current-user-label"></span>
+            <button id="logout-btn" class="btn">Logout</button>
+          </div>
+        </div>
+
+        <!-- Navigation tabs -->
+        <nav class="nav-tabs no-print">
+          <button class="nav-btn active" data-view="students-view">
+            Student Database
+          </button>
+          <button class="nav-btn" data-view="exam-entry-view">
+            Exam Entry
+          </button>
+          <button class="nav-btn" data-view="class-tabulation-view">
+            Class Tabulation
+          </button>
+          <button class="nav-btn" data-view="all-report-cards-view">
+            All Report Cards
+          </button>
+        </nav>
+
+        <!-- Student Database View -->
+        <section id="students-view" class="view active">
+          <div class="view-header">
+            <h2>Student Database</h2>
+            <button id="add-student-btn" class="btn primary-btn no-print">
+              Add Student
+            </button>
+          </div>
+          <div class="filters-row no-print">
+            <div class="form-group-inline">
+              <label>Class</label>
+              <select id="filter-class"></select>
+            </div>
+            <div class="form-group-inline">
+              <label>Section</label>
+              <select id="filter-section"></select>
+            </div>
+            <div class="form-group-inline">
+              <label>Search</label>
+              <input
+                type="text"
+                id="student-search"
+                placeholder="Search by name or SR No."
+              />
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table id="students-table">
+              <thead>
+                <tr>
+                  <th>SR No.</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th>Percentage</th>
+                  <th>Result</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Exam Entry View -->
+        <section id="exam-entry-view" class="view">
+          <div class="view-header">
+            <h2>Exam Entry</h2>
+          </div>
+          <div class="exam-entry-top no-print">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Class</label>
+                <select id="exam-class-select"></select>
+              </div>
+              <div class="form-group">
+                <label>Section</label>
+                <select id="exam-section-select"></select>
+              </div>
+              <div class="form-group">
+                <label>Student</label>
+                <input
+                  type="text"
+                  id="exam-student-search"
+                  placeholder="Search student"
+                />
+                <select id="exam-student-select"></select>
+              </div>
+              <div class="form-group">
+                <label>Exam Type</label>
+                <select id="exam-type-select">
+                  <option value="quarterly">Quarterly Exam (40)</option>
+                  <option value="half-yearly">Half Yearly Exam (60)</option>
+                  <option value="annual">Annual Exam (100)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="subjects-header no-print">
+            <h3>Subjects &amp; Marks</h3>
+            <button id="add-subject-btn" class="btn">Add New Subject</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table id="subjects-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Max Marks</th>
+                  <th>Marks Obtained</th>
+                  <th class="no-print">Delete</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="exam-actions no-print">
+            <button id="save-marks-btn" class="btn primary-btn">
+              Save Marks
+            </button>
+            <button id="generate-report-btn" class="btn">
+              Generate Report Card
+            </button>
+          </div>
+
+          <!-- Single Report Card preview for this student -->
+          <div id="single-report-card" class="report-card print-area hidden">
+            <!-- Filled dynamically -->
+          </div>
+        </section>
+
+        <!-- Class Tabulation View -->
+        <section id="class-tabulation-view" class="view">
+          <div class="view-header no-print">
+            <h2>Class Tabulation</h2>
+          </div>
+          <div class="form-row no-print">
+            <div class="form-group">
+              <label>Class</label>
+              <select id="tabulation-class-select"></select>
+            </div>
+            <div class="form-group">
+              <label>Section</label>
+              <select id="tabulation-section-select"></select>
+            </div>
+            <div class="form-group">
+              <label>Exam Type</label>
+              <select id="tabulation-exam-type">
+                <option value="quarterly">Quarterly Exam</option>
+                <option value="half-yearly">Half Yearly Exam</option>
+                <option value="annual">Annual Exam</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table id="tabulation-table">
+              <thead>
+                <tr id="tabulation-header-row"></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- All Report Cards View -->
+        <section id="all-report-cards-view" class="view">
+          <div class="view-header no-print">
+            <h2>All Report Cards</h2>
+            <button id="print-all-btn" class="btn primary-btn">
+              Print All
+            </button>
+          </div>
+          <div id="all-report-cards-container" class="print-area">
+            <!-- All report cards generated dynamically -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Student modal -->
+    <div id="student-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="student-modal-title">Add Student</h2>
+        <form id="student-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Student Name<span class="required">*</span></label>
+              <input type="text" id="student-name" required />
+            </div>
+            <div class="form-group">
+              <label>Class<span class="required">*</span></label>
+              <select id="student-class" required></select>
+            </div>
+            <div class="form-group">
+              <label>Section<span class="required">*</span></label>
+              <select id="student-section" required></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>SR No.</label>
+              <input type="text" id="student-srno" />
+            </div>
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" id="student-dob" />
+            </div>
+            <div class="form-group">
+              <label>PEN No.</label>
+              <input type="text" id="student-pen" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Father's Name</label>
+              <input type="text" id="student-father" />
+            </div>
+            <div class="form-group">
+              <label>Mother's Name</label>
+              <input type="text" id="student-mother" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Working Days (optional)</label>
+              <input type="number" id="student-total-days" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Present Days (optional)</label>
+              <input type="number" id="student-present-days" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Absent Days (optional)</label>
+              <input type="number" id="student-absent-days" min="0" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="student-cancel" class="btn">
+              Cancel
+            </button>
+            <button type="submit" class="btn primary-btn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="reportcardgen.js"> </script>
+  </body>
+</html>
